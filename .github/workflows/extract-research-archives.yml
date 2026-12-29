@@ -1,0 +1,46 @@
+
+name: Extract Research Archives
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify archive files
+        run: |
+          test -f files.zip
+          test -f experiment_8_E4_results.zip
+
+      - name: Extract archives
+        run: |
+          mkdir -p extracted/files
+          mkdir -p extracted/experiment_8_E4_results
+
+          unzip -q files.zip -d extracted/files
+          unzip -q experiment_8_E4_results.zip \
+            -d extracted/experiment_8_E4_results
+
+      - name: Create file inventory
+        run: |
+          find extracted -type f -printf '%p\t%s bytes\n' \
+            | sort > extracted/FILE_INVENTORY.txt
+
+          echo "Extracted files:"
+          cat extracted/FILE_INVENTORY.txt
+
+      - name: Upload extracted files
+        uses: actions/upload-artifact@v4
+        with:
+          name: dad-extracted-archives
+          path: extracted/
+          if-no-files-found: error
+          retention-days: 7
