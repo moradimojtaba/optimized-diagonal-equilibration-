@@ -1,0 +1,176 @@
+{
+  "experiment": "Experiment 8 - two-sided diagonal scaling",
+  "version": "8.0",
+  "source_sha256": "fe1b9bd81df15119ebcaea3dae8b5b34b614b4e3a0909e253c6f289087885a7d",
+  "config": {
+    "version": "8.0",
+    "master_seed": 20261216,
+    "generation_seeds": [
+      20261216,
+      20261217,
+      20261218
+    ],
+    "calibration_seed": 20261230,
+    "families": [
+      "Hilbert",
+      "Vandermonde",
+      "NearDependent",
+      "RandomSPD",
+      "BandedSPD",
+      "BlockSPD",
+      "GraphLaplacianSPD",
+      "SparseNonsymmetric",
+      "BadlyScaledDense",
+      "BadlyScaledSparse"
+    ],
+    "dimensions": [
+      10,
+      20,
+      50,
+      100
+    ],
+    "family_dimensions": {
+      "Vandermonde": [
+        8,
+        10
+      ]
+    },
+    "matrices_per_dim_per_seed": 2,
+    "matrices_per_family": 24,
+    "stochastic_repetitions": 5,
+    "q_gradient": 10,
+    "reliable_log_kappa_max": 30.0,
+    "svd_gap_tol": 1e-08,
+    "lbfgsb_bounds": [
+      -8.0,
+      8.0
+    ],
+    "lbfgsb_ftol": 1e-10,
+    "lbfgsb_gtol": 1e-07,
+    "lbfgsb_maxls": 20,
+    "ruiz_max_passes": 50,
+    "ruiz_tol": 0.0001,
+    "sa_base_step": 0.35,
+    "sa_temperature_ratio": 0.001,
+    "sa_block_move_prob": 0.2,
+    "sa_calibration_proposals": 10,
+    "ga_mutation_prob": 0.15,
+    "active_sa_params": {
+      "T0_factor": 0.5,
+      "step_scale": 1.0
+    },
+    "active_ga_params": {
+      "population": 16,
+      "mutation_scale": 0.1
+    },
+    "parameter_source": "calibrated",
+    "parameter_file_sha256": "cff4ba6fbc9214462d4142e5fdf5e6d630062b43fe14f897c93fc95e9bef28a8",
+    "trajectory_fractions": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "selector_delta": 0.1,
+    "rf_trees": 500,
+    "hilbert_alpha_range": [
+      0.0,
+      0.1
+    ],
+    "hilbert_eps_log10_range": [
+      -12.0,
+      -8.0
+    ],
+    "vandermonde_node_range": [
+      0.65,
+      1.15
+    ],
+    "vandermonde_jitter_fraction": 0.35,
+    "bad_scale_half_widths": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "methods": [
+      "Ruiz",
+      "L-BFGS-B",
+      "SA",
+      "GA"
+    ],
+    "output_directory": "experiment_8_results_full"
+  },
+  "environment": {
+    "version": "8.0",
+    "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "machine": "AMD64",
+    "cpu_count": 8,
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.10.0",
+    "mpmath": null,
+    "psutil": null,
+    "threadpoolctl": "3.6.0",
+    "blas_threadpools": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 8,
+        "filepath": "C:\\Users\\Dokanize.ir\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+        "version": "0.3.34.237.2",
+        "threading_layer": "pthreads"
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 8,
+        "filepath": "C:\\Users\\Dokanize.ir\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "version": "0.3.31.dev",
+        "threading_layer": "pthreads"
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 8,
+        "filepath": "C:\\Users\\Dokanize.ir\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\sklearn\\.libs\\vcomp140.dll",
+        "version": null
+      }
+    ],
+    "OMP_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null
+  },
+  "total_matrices": 240,
+  "total_performance_rows": 2880,
+  "reliable_matrices": 240,
+  "excluded_unreliable_matrices": 0,
+  "elapsed_sec_this_invocation": 0.020931200007908046,
+  "selector_cost": {
+    "median_feature_time_sec": 0.004376400007458869,
+    "median_ruiz_time_sec": 0.0032021000079112127,
+    "median_lbfgsb_time_sec": 0.2693481500027701
+  },
+  "output_files_sha256": {
+    "algorithm_performance.csv": "e452d136b4f3d0da397e731ea43343bc1adfbb54cf259389d0e87bea81799124",
+    "empirical_oracle.csv": "b96f9d7dcc516d2a275e4bbb3b75ade7c15ebbfee021944f53e2d96c67447c45",
+    "excluded_unreliable_matrices.csv": "100521d63a4730a508d8cb74fb35d916a07f2a386dd31de2837ffdc385959431",
+    "family_dimension_summary.csv": "bb89e384e183bd7b9daca441630df2ffe2328338c5fbd47eef28c633e6f14a75",
+    "family_summary.csv": "182bc0d22ab93a4eab641714bbf01bd798382229b0dd49d5143fe09a9e83a3ae",
+    "matrix_features.csv": "d04da0d906dc5d34f38d5f56cd9b42f77a8b5261f0ab91217a1782655fe41fe1",
+    "matrix_generation_log.csv": "03d3f845a704db56e1d756af89ceb3651742eb335373118d48c4f4a36ff59265",
+    "matrix_method_summary.csv": "6fd61767e5bb2d68c1315733d2dfbdc8852805d6f171a86f9c0da9f1d774b1df",
+    "pareto_summary.csv": "f7eee4ed1205bf178bc786aa4d3dabb33c823ba504515e17b3a5e761db738523",
+    "raw_improvement_summary.csv": "e7a9e10a0171bb91ba6b68e18d88f293e32b0ae155dc740a41fdd747624cb5bc",
+    "recovery_summary.csv": "2f440f2745777f03afed5c25cccc4dc5f5bd945d2a21f35bd3345bfad93db1fb",
+    "selector_headroom.csv": "4527cd84f5b861196d15e6bcdb98d069e2b58deae5754a61d384838ba29ac761",
+    "selector_predictions.csv": "3ce232ac26e87d96ac52bbf4c0c6c8d180105675d21ded0045beb28a2216fbc9",
+    "selector_summary.csv": "f329b384c57087fe9ddb5c804d2179fd6669e4c588a359c6ec8eb2bd91c57dfa",
+    "termination_status_counts.csv": "1533dbbcb2e6693cd9fb76a9e09162b9012303b850c8aa9ffe1963e00a2e5d3d"
+  },
+  "notes": [
+    "improvement_log_kappa is safeguarded (never below 0); raw values are in improvement_raw_log_kappa and raw_improvement_summary.csv.",
+    "L-BFGS-B is deterministic: one run per matrix.",
+    "Budget is counted in spectral decompositions; trajectories at 10/25/50/100 % of budget are stored in traj_* columns.",
+    "Ruiz runtime excludes the final evaluation of kappa.",
+    "For BadlyScaled families kappa(B) is a reference value, not a proven global minimum.",
+    "SA/GA parameters were frozen by E2 before this run (source: calibrated)."
+  ]
+}

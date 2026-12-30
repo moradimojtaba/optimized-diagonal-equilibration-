@@ -1,0 +1,7 @@
+method,termination_status,count
+GA,objective_budget_exhausted,1200
+L-BFGS-B,converged_by_optimizer,135
+L-BFGS-B,objective_budget_exhausted,74
+L-BFGS-B,optimizer_stop_2,31
+Ruiz,ruiz_stopping_rule,240
+SA,objective_budget_exhausted,1200
